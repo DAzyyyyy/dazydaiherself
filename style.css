@@ -76,3 +76,35 @@ dialog h2{font-size:2rem}
 .footer{grid-template-columns:1fr}
 .experience article{gap:0}
 }
+
+/* Shared navigation */
+.top nav{margin-left:auto;gap:clamp(12px,3vw,30px)}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.top .contact-link{border:1px solid #284a58;border-radius:99px;padding:7px 16px}
+.top .contact-link:hover{background:#f0f8fb}
+
+/* Ocean introduction */
+.home-page .top{position:relative;z-index:1;border-color:#30627645}
+.home-page{background:#8FC5EA}
+.ocean-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(175deg,#8FC5EA 5%,#dff1f4 68%,#aacbd5 100%);min-height:clamp(565px,calc(100svh - 76px),920px);display:grid;align-items:center}
+.ocean{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.water{position:absolute;bottom:-23%;height:58%;width:125%;left:-13%;border-radius:48% 58% 0 0 / 20% 25% 0 0}
+.water-far{background:linear-gradient(178deg,#83b4c7,#548497);transform:rotate(-7deg);bottom:-17%}
+.water-mid{background:linear-gradient(174deg,#5096ad,#2b6c82);transform:rotate(7deg);bottom:-27%;border-top:2px solid #e0f1f275}
+.water-near{background:repeating-linear-gradient(174deg,#d6edf01c 0 1px,transparent 1px 24px),linear-gradient(174deg,#377c91,#154a60);transform:rotate(-4deg);bottom:-35%;border-top:2px solid #b0d8df8c}
+.introduction{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,7vw,95px);padding-block:50px 132px}
+.intro-copy{max-width:610px}
+.introduction h1{font:400 clamp(4rem,10vw,8.6rem)/.95 Georgia,serif;letter-spacing:-.085em}
+.introduction .intro{margin-top:24px}
+.introduction .hero-note{max-width:425px}
+.introduction .button{margin-top:12px;border-radius:99px;background:#153e4e;border-color:#153e4e;padding-inline:19px}
+.introduction .button:hover{background:#245c70}
+.introduction .hero-portrait{width:min(100%,322px);padding:7px;background:#f6f5ed;box-shadow:0 16px 36px #16465b48}
+.projects-page #projects{border-top:0}
+.projects-page #projects h1{font-size:clamp(3rem,8vw,5.8rem);margin-bottom:22px}
+@media(max-width:700px){
+.introduction{grid-template-columns:1fr;gap:28px;padding-block:42px 100px}
+.introduction h1{font-size:clamp(3.8rem,15vw,6.5rem)}
+.introduction .hero-portrait{width:min(58%,218px);margin-inline:auto}
+.top .contact-link{padding-inline:11px}
+}
