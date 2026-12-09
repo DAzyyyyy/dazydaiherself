@@ -119,9 +119,9 @@ dialog h2{font-size:2rem}
 
 /* Project launcher and translucent gallery */
 .gallery-ready .project-fallback{display:none}
-.project-desktop{position:relative;display:grid;grid-template-rows:1fr auto;align-items:start;gap:24px;aspect-ratio:3/2;min-height:390px;padding:clamp(18px,3vw,36px);border:1px solid #e1f4e28f;border-radius:20px;color:#f7fdff;background:linear-gradient(180deg,#131f17a0,transparent 36%,#0e1c10a0),url("assets/project-forest.jpg") center 50% / cover,#324636;box-shadow:0 20px 55px #243d3a33}
+.project-desktop{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:1fr auto;align-items:start;gap:24px;aspect-ratio:3/2;min-height:390px;padding:clamp(18px,3vw,36px);border:1px solid #e1f4e28f;border-radius:20px;color:#f7fdff;background:#324636;box-shadow:0 20px 55px #243d3a33}
 .desktop-heading{justify-self:start;max-width:100%;padding:12px 16px;background:#15251889;border:1px solid #e5f0e62e;border-radius:13px;backdrop-filter:blur(10px)}
-.project-desktop p{margin:4px 0 0;font-size:.875rem;color:#f3f8f3}.wallpaper-credit{margin:8px 0 0;text-align:right;font-size:.8rem}
+.project-desktop p{margin:4px 0 0;font-size:.875rem;color:#f3f8f3}
 .project-dock{width:fit-content;max-width:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:start;padding:12px;border:1px solid #e1efe398;border-radius:20px;background:#233b2c91;backdrop-filter:blur(16px)}
 .project-app{display:grid;justify-items:center;gap:7px;width:88px;color:#fff;text-align:center;text-decoration:none;font-size:.875rem;line-height:1.2;font-weight:650}
 .project-icon{display:grid;place-items:center;width:58px;aspect-ratio:1;border-radius:17px;overflow:hidden;border:1px solid #fff8;background:linear-gradient(145deg,#508cac,#18496c);color:white;font-size:1.1rem;letter-spacing:.03em;box-shadow:0 5px 14px #071a3d55;transition:transform .2s ease,box-shadow .2s ease}
@@ -153,3 +153,21 @@ dialog h2{font-size:2rem}
 .project-desktop .project-dock{justify-self:center}
 .icon-malaria-atlas img,.icon-deadline-planner img,.icon-climbbeta img{transform:scale(1.16)}
 .icon-marginguard img{transform:scale(1.32)}
+
+.forest-scene{position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,#131f1780,transparent 38%,#0e1c1080),var(--wallpaper, url("assets/project-redwoods.jpg")) center / cover}
+.forest-scene::after{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse 43% 14% at 51% 64%,#fbecd642,transparent 100%);opacity:.45}
+.wallpaper-controls:not([hidden]){position:absolute;top:12px;right:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:7px;background:#122419ed;border:1px solid #f6fff75c;border-radius:10px;font-size:.875rem}
+.wallpaper-controls select,.forest-motion{padding:5px 8px;border:1px solid #f6fff75c;border-radius:6px;background:#21392b;color:#fff;font:inherit;cursor:pointer}
+.wallpaper-controls select{max-width:100%}
+@media(max-width:700px){
+.wallpaper-controls:not([hidden]){position:static;justify-self:start}
+.project-desktop:has(.wallpaper-controls:not([hidden])){grid-template-rows:auto 1fr auto}
+}
+@media(prefers-reduced-motion:no-preference){
+.gallery-ready .forest-scene{animation:forest-drift 32s ease-in-out infinite alternate}
+.gallery-ready .forest-scene::after{animation:forest-mist 23s ease-in-out infinite alternate}
+.forest-paused .forest-scene,.forest-paused .forest-scene::after{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.forest-motion{display:none}}
+@keyframes forest-drift{from{transform:scale(1.015)}to{transform:scale(1.09) translate(-.8%,.4%)}}
+@keyframes forest-mist{from{transform:translateX(-6%);opacity:.35}to{transform:translateX(7%);opacity:.75}}

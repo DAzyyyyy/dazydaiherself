@@ -81,3 +81,16 @@ if (initial >= 0) {
   returnFocus = launcher[initial];
   showProject(initial);
 }
+
+const wallpaperMotion = document.querySelector('.forest-motion');
+const wallpaperControls = wallpaperMotion.closest('.wallpaper-controls');
+const wallpaperSelect = document.querySelector('#project-wallpaper');
+const desktop = wallpaperControls.closest('.project-desktop');
+wallpaperControls.hidden = false;
+wallpaperSelect.addEventListener('change', () => {
+  desktop.style.setProperty('--wallpaper', `url("assets/project-${wallpaperSelect.value}.jpg")`);
+});
+wallpaperMotion.addEventListener('click', () => {
+  const paused = desktop.classList.toggle('forest-paused');
+  wallpaperMotion.setAttribute('aria-pressed', String(paused));
+});
