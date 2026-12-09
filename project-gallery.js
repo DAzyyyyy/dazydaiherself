@@ -8,13 +8,12 @@ const cards = launcher.map(app => document.getElementById(app.hash.slice(1)));
 const closeButton = gallery.querySelector('[data-gallery-close]');
 let active = 0;
 let returnFocus;
-let transition;
 let touchStart;
 
 galleryDock.replaceChildren(...launcher.map(app => app.cloneNode(true)));
 document.documentElement.classList.add('gallery-ready');
 
-function showProject(index, direction = 0) {
+function showProject(index) {
   active = (index + cards.length) % cards.length;
   const card = cards[active];
   title.textContent = card.querySelector('h3').textContent;
@@ -25,13 +24,7 @@ function showProject(index, direction = 0) {
     else app.removeAttribute('aria-current');
   });
   if (!gallery.open) gallery.showModal();
-  transition?.cancel();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    transition = card.animate([
-      {opacity: .16, transform: `translateX(${direction * 26}%) scale(.94)`, filter: 'blur(8px)'},
-      {opacity: 1, transform: 'none', filter: 'none'}
-    ], {duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)'});
-  }
+
 }
 
 function chooseApp(event) {
@@ -40,7 +33,7 @@ function chooseApp(event) {
   event.preventDefault();
   const index = launcher.findIndex(link => link.hash === app.hash);
   if (!gallery.open) returnFocus = app;
-  showProject(index, gallery.open ? Math.sign(index - active) : 0);
+  showProject(index);
 }
 
 desktopDock.addEventListener('click', chooseApp);
@@ -52,14 +45,14 @@ gallery.addEventListener('click', event => {
   const control = event.target.closest('[data-gallery-step]');
   if (control) {
     const step = Number(control.dataset.galleryStep);
-    showProject(active + step, step);
+    showProject(active + step);
   }
 });
 gallery.addEventListener('keydown', event => {
   const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
   if (!step || event.target.matches('input, textarea, select')) return;
   event.preventDefault();
-  showProject(active + step, step);
+  showProject(active + step);
 });
 body.addEventListener('touchstart', event => {
   const touch = event.changedTouches[0];
@@ -73,7 +66,7 @@ body.addEventListener('touchend', event => {
   touchStart = null;
   if (Math.abs(x) > 65 && Math.abs(x) > Math.abs(y) * 1.6) {
     const step = x < 0 ? 1 : -1;
-    showProject(active + step, step);
+    showProject(active + step);
   }
 }, {passive: true});
 const initial = launcher.findIndex(app => app.hash === location.hash);
@@ -82,15 +75,45 @@ if (initial >= 0) {
   showProject(initial);
 }
 
-const wallpaperMotion = document.querySelector('.forest-motion');
-const wallpaperControls = wallpaperMotion.closest('.wallpaper-controls');
+const wallpaperControls = document.querySelector('.wallpaper-controls');
 const wallpaperSelect = document.querySelector('#project-wallpaper');
 const desktop = wallpaperControls.closest('.project-desktop');
 wallpaperControls.hidden = false;
 wallpaperSelect.addEventListener('change', () => {
   desktop.style.setProperty('--wallpaper', `url("assets/project-${wallpaperSelect.value}.jpg")`);
+  wallpaperControls.open = false;
+  wallpaperControls.querySelector('summary').focus();
 });
-wallpaperMotion.addEventListener('click', () => {
-  const paused = desktop.classList.toggle('forest-paused');
-  wallpaperMotion.setAttribute('aria-pressed', String(paused));
+desktop.addEventListener('click', event => {
+  if (!wallpaperControls.contains(event.target)) wallpaperControls.open = false;
 });
+wallpaperControls.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && wallpaperControls.open) {
+    wallpaperControls.open = false;
+    wallpaperControls.querySelector('summary').focus();
+  }
+});
+
+const clock = document.querySelector('.desktop-clock');
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric'
+});
+const timeFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+});
+function updateClock() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.firstElementChild.textContent = dateFormat.format(now);
+  clock.lastElementChild.textContent = timeFormat.format(now);
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const network = document.querySelector('.desktop-network');
+function updateNetwork() {
+  network.setAttribute('aria-label', navigator.onLine ? 'Online' : 'Offline');
+}
+updateNetwork();
+window.addEventListener('online', updateNetwork);
+window.addEventListener('offline', updateNetwork);

@@ -14,8 +14,14 @@
 <section id="projects" class="shell section">
 <div class="project-desktop">
 <div class="forest-scene" aria-hidden="true"></div>
-<div class="wallpaper-controls" hidden>
-<label for="project-wallpaper">Wallpaper</label>
+<header class="desktop-menu">
+<div class="desktop-menu-left">
+<a class="desktop-monogram" href="./" aria-label="Portfolio home">ZD</a>
+<h1>Projects</h1>
+<details class="wallpaper-controls" hidden>
+<summary>Wallpaper</summary>
+<div class="wallpaper-panel">
+<label for="project-wallpaper">Desktop background</label>
 <select id="project-wallpaper">
 <option value="redwoods">Redwood Forest</option>
 <option value="ocean">Pacific Coast</option>
@@ -25,9 +31,15 @@
 <option value="new-york-day">New York · Day</option>
 <option value="new-york-night">New York · Night</option>
 </select>
-<button type="button" class="forest-motion" aria-pressed="false">Pause motion</button>
 </div>
-<header class="desktop-heading"><h1>Projects</h1><p>Open an app to explore a project.</p></header>
+</details>
+</div>
+<div class="desktop-status">
+<span class="desktop-network" role="img" aria-label="Online"><i></i></span>
+<span class="desktop-battery" aria-hidden="true"></span>
+<time class="desktop-clock" title="New York time"><span></span> <span></span></time>
+</div>
+</header>
 <nav class="project-dock" aria-label="Project apps">
 <a class="project-app" href="#wanderlist"><span class="project-icon icon-wanderlist" aria-hidden="true"><img src="assets/wanderlist-icon.png" alt=""></span><span>Wanderlist</span></a>
 <a class="project-app" href="#malaria-atlas"><span class="project-icon icon-malaria-atlas" aria-hidden="true"><img src="assets/malaria-atlas-icon.png" alt="" width="256" height="256"></span><span>Malaria Atlas</span></a>
