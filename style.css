@@ -114,3 +114,5 @@ dialog h2{font-size:2rem}
 .screenshot-gallery a{background:#f6f8f3}
 .screenshot-gallery img{aspect-ratio:4/3;object-fit:contain}
 .screenshot-gallery-wide{grid-template-columns:minmax(0,1fr)}
+
+.project-overview img{aspect-ratio:auto}
