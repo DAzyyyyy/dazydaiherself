@@ -101,7 +101,7 @@ dialog h2{font-size:2rem}
 .introduction .button:hover{background:#245c70}
 .introduction .hero-portrait{width:min(100%,322px);padding:7px;background:#f6f5ed;box-shadow:0 16px 36px #16465b48}
 .projects-page #projects{border-top:0}
-.projects-page #projects h1{font-size:clamp(3rem,8vw,5.8rem);margin-bottom:22px}
+.projects-page #projects h1{margin:0;font-size:clamp(1.3rem,2.3vw,2rem);letter-spacing:-.035em}
 @media(max-width:700px){
 .introduction{grid-template-columns:1fr;gap:28px;padding-block:42px 100px}
 .introduction h1{font-size:clamp(3.8rem,15vw,6.5rem)}
@@ -119,18 +119,14 @@ dialog h2{font-size:2rem}
 
 /* Project launcher and translucent gallery */
 .gallery-ready .project-fallback{display:none}
-.project-desktop{position:relative;isolation:isolate;display:grid;align-content:end;gap:20px;min-height:clamp(340px,58vh,620px);overflow:hidden;padding:clamp(16px,4vw,44px);border:1px solid #d9f7ff85;border-radius:30px;color:#f7fdff;background:radial-gradient(ellipse at 72% 14%,#bde7e3 0,transparent 42%),linear-gradient(149deg,#69b6d9,#27788f 57%,#10384d);box-shadow:0 20px 55px #164c6333}
-.desktop-light{position:absolute;z-index:-1;inset:15% -20% -25%;background:repeating-radial-gradient(ellipse at 64% 10%,#c6f5ef4f 0 1px,transparent 3px 26px,#97dcdf36 28px 30px,transparent 34px 46px);transform:rotate(-9deg) scale(1.2);mask-image:linear-gradient(transparent,#000 35%,transparent);pointer-events:none}
-.project-desktop p{margin:0;font-weight:650}
-.project-dock{width:fit-content;max-width:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:start;padding:12px;border:1px solid #d8f4ffaa;border-radius:23px;background:#102f4b72;backdrop-filter:blur(16px)}
+.project-desktop{position:relative;display:grid;grid-template-rows:1fr auto;align-items:start;gap:24px;aspect-ratio:3/2;min-height:390px;padding:clamp(18px,3vw,36px);border:1px solid #e1f4e28f;border-radius:20px;color:#f7fdff;background:linear-gradient(180deg,#131f17a0,transparent 36%,#0e1c10a0),url("assets/project-forest.jpg") center 50% / cover,#324636;box-shadow:0 20px 55px #243d3a33}
+.desktop-heading{justify-self:start;max-width:100%;padding:12px 16px;background:#15251889;border:1px solid #e5f0e62e;border-radius:13px;backdrop-filter:blur(10px)}
+.project-desktop p{margin:4px 0 0;font-size:.875rem;color:#f3f8f3}.wallpaper-credit{margin:8px 0 0;text-align:right;font-size:.8rem}
+.project-dock{width:fit-content;max-width:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:start;padding:12px;border:1px solid #e1efe398;border-radius:20px;background:#233b2c91;backdrop-filter:blur(16px)}
 .project-app{display:grid;justify-items:center;gap:7px;width:88px;color:#fff;text-align:center;text-decoration:none;font-size:.875rem;line-height:1.2;font-weight:650}
 .project-icon{display:grid;place-items:center;width:58px;aspect-ratio:1;border-radius:17px;overflow:hidden;border:1px solid #fff8;background:linear-gradient(145deg,#508cac,#18496c);color:white;font-size:1.1rem;letter-spacing:.03em;box-shadow:0 5px 14px #071a3d55;transition:transform .2s ease,box-shadow .2s ease}
 .project-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .icon-cityshield img{object-position:37% 58%;transform:scale(1.6)}
-.icon-malaria-atlas{background:linear-gradient(135deg,#769578,#304e40)}
-.icon-deadline-planner{background:linear-gradient(135deg,#7e66b0,#4f367b)}
-.icon-climbbeta{background:linear-gradient(135deg,#b66d40,#79421e)}
-.icon-marginguard{background:linear-gradient(135deg,#4b9977,#1b654c)}
 .icon-ml-models{background:linear-gradient(135deg,#6a799a,#314166)}
 .project-app:hover .project-icon,.project-app:focus-visible .project-icon,.project-app[aria-current] .project-icon{transform:translateY(-4px);box-shadow:0 7px 17px #071a3d88,0 0 0 2px #d2f4ff}
 #project-gallery{width:min(1100px,calc(100% - 28px));height:auto;max-height:min(90dvh,850px);padding:0;border-radius:24px;border:1px solid #e2f6ffbf;background:#d7eef4e8;backdrop-filter:blur(24px);box-shadow:0 28px 100px #09253d77;overflow:hidden}
@@ -148,9 +144,12 @@ dialog h2{font-size:2rem}
 .gallery-dock .project-app{flex:0 0 67px;font-size:.75rem}
 .gallery-dock .project-icon{width:39px;border-radius:11px;font-size:.85rem}
 @media(max-width:700px){
-.project-desktop{min-height:0;padding-block:42px 20px}
+.project-desktop{min-height:350px;aspect-ratio:auto;padding:18px 12px 12px}
 .project-desktop .project-dock{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:16px 6px}
 .project-desktop .project-app{width:auto}
 .gallery-body{padding:7px}
 }
 @media(prefers-reduced-motion:reduce){.project-icon{transition:none}}
+.project-desktop .project-dock{justify-self:center}
+.icon-malaria-atlas img,.icon-deadline-planner img,.icon-climbbeta img{transform:scale(1.16)}
+.icon-marginguard img{transform:scale(1.32)}
