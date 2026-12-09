@@ -108,3 +108,9 @@ dialog h2{font-size:2rem}
 .introduction .hero-portrait{width:min(58%,218px);margin-inline:auto}
 .top .contact-link{padding-inline:11px}
 }
+
+.featured + .featured{margin-top:18px}
+.screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.screenshot-gallery a{background:#f6f8f3}
+.screenshot-gallery img{aspect-ratio:4/3;object-fit:contain}
+.screenshot-gallery-wide{grid-template-columns:minmax(0,1fr)}
