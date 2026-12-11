@@ -208,6 +208,10 @@ dialog h2{font-size:2rem}
 .gallery-body{flex:1;display:flex;flex-direction:column}
 .gallery-body .featured{flex:1;min-height:0;grid-template-columns:minmax(0, .8fr) minmax(0, 1.4fr)}
 .gallery-body .feature-copy,.gallery-body .feature-media{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.gallery-body .feature-copy{container-type:inline-size;overflow-wrap:anywhere}
+.gallery-body .feature-copy h3{font-size:clamp(1.5rem,11.5cqi,3.5rem);overflow-wrap:anywhere;text-wrap:balance}
+.gallery-body .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container (max-width:230px){.gallery-body .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gallery-body .feature-media{align-content:start;grid-template-columns:minmax(0,1fr);padding:clamp(12px,2vw,24px)}
 .gallery-body #wanderlist .feature-media{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gallery-body .feature-media img{aspect-ratio:auto}
