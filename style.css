@@ -244,3 +244,4 @@ dialog h2{font-size:2rem}
 .hero-skills dd{margin:0}
 .home-page .introduction{padding-block:32px 64px}
 @media(max-width:700px){.home-page .introduction{padding-block:28px 45px}.home-page .hero-portrait{grid-row:1;width:min(40%,150px);margin-inline:0}}
+.home-page .hero-portrait img{aspect-ratio:4/5;object-fit:cover;object-position:24% center}
