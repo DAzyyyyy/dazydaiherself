@@ -234,3 +234,6 @@ dialog h2{font-size:2rem}
 #project-image-preview[open] .image-preview-content{animation:image-reveal .22s ease-out}
 @keyframes image-reveal{from{opacity:.65;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 }
+
+.home-music{display:grid;gap:5px;width:min(100%,270px);margin-top:15px;color:var(--ink);font-size:.875rem;font-weight:650}
+.home-music audio{display:block;width:100%;height:36px}
