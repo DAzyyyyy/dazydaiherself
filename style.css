@@ -245,3 +245,25 @@ dialog h2{font-size:2rem}
 .home-page .introduction{padding-block:32px 64px}
 @media(max-width:700px){.home-page .introduction{padding-block:28px 45px}.home-page .hero-portrait{grid-row:1;width:min(40%,150px);margin-inline:0}}
 .home-page .hero-portrait img{aspect-ratio:4/5;object-fit:cover;object-position:24% center}
+
+.desktop-launcher{position:relative;align-self:end;justify-self:center;display:flex;align-items:end;justify-content:center;gap:8px;max-width:calc(100% - 12px);margin-bottom:6px}
+.desktop-launcher .project-dock{margin-bottom:0;min-width:0;max-width:100%}
+.project-index summary{cursor:pointer;list-style:none;white-space:nowrap;padding:7px 10px;border:1px solid #fff5;border-radius:10px;background:#142632e8;font-size:.875rem;font-weight:650}
+.project-index summary::-webkit-details-marker{display:none}
+.project-index ul{position:absolute;z-index:3;right:0;bottom:calc(100% + 10px);width:min(330px,100%);max-height:min(285px,55dvh);overflow:auto;list-style:none;margin:0;padding:6px;border:1px solid #fff5;border-radius:13px;background:#162831f7}
+.project-index a{display:grid;padding:7px 10px;color:#f3fafc;text-decoration:none;border-radius:7px}
+.project-index a span{font-size:.875rem;color:#cde6ec}
+.project-index a:is(:hover,:focus-visible){background:#355465}
+.project-contribution{padding:10px 12px;border-left:3px solid #578478;background:#e5f0ec;line-height:1.45}
+.home-work a{padding:0;overflow:hidden}
+.home-work img{width:100%;height:auto;aspect-ratio:16/10;border-radius:0;object-fit:contain;background:#dfeeea}
+.home-work-copy{padding:clamp(16px,2.5vw,28px)}
+.home-work h3{margin-top:0}
+.home-work .home-work-role{font-size:.9rem;color:var(--ink);font-weight:600}
+@media(max-width:600px){
+.desktop-launcher{width:calc(100% - 12px);flex-direction:column;align-items:center}
+.desktop-launcher .project-dock{order:1;width:100%;justify-content:space-evenly;gap:3px;padding-inline:5px}
+.desktop-launcher .project-app{flex:1;min-width:0;gap:4px}
+.desktop-launcher .project-app span:last-child{position:static;transform:none;width:auto;max-width:100%;padding:0;background:none;opacity:1;font-size:.65rem;overflow-wrap:anywhere;text-shadow:0 1px 3px #102331}
+.project-index ul{right:50%;transform:translateX(50%)}
+}

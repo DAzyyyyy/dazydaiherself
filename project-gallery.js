@@ -1,5 +1,6 @@
 const gallery = document.querySelector('#project-gallery');
 const desktopDock = document.querySelector('.project-desktop .project-dock');
+const projectIndex = document.querySelector('.project-index');
 const galleryDock = gallery.querySelector('.gallery-dock');
 const body = gallery.querySelector('.gallery-body');
 const title = gallery.querySelector('#gallery-title');
@@ -46,15 +47,17 @@ function showProject(index) {
 }
 
 function chooseApp(event) {
-  const app = event.target.closest('.project-app');
+  const app = event.target.closest('.project-app, [data-project-entry]');
   if (!app || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const index = launcher.findIndex(link => link.hash === app.hash);
-  if (!gallery.open) returnFocus = app;
+  if (!gallery.open) returnFocus = projectIndex.contains(app) ? projectIndex.querySelector('summary') : app;
+  projectIndex.open = false;
   showProject(index);
 }
 
 desktopDock.addEventListener('click', chooseApp);
+projectIndex.addEventListener('click', chooseApp);
 galleryDock.addEventListener('click', chooseApp);
 closeButton.addEventListener('click', () => gallery.close());
 gallery.addEventListener('close', () => returnFocus?.focus());
