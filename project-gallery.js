@@ -6,6 +6,11 @@ const title = gallery.querySelector('#gallery-title');
 const launcher = [...desktopDock.querySelectorAll('.project-app')];
 const cards = launcher.map(app => document.getElementById(app.hash.slice(1)));
 const closeButton = gallery.querySelector('[data-gallery-close]');
+const imagePreview = document.querySelector('#project-image-preview');
+const previewImage = imagePreview.querySelector('img');
+const previewCaption = imagePreview.querySelector('#project-image-caption');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let previewTrigger;
 let active = 0;
 let returnFocus;
 let touchStart;
@@ -19,11 +24,24 @@ function showProject(index) {
   title.textContent = card.querySelector('h3').textContent;
   body.replaceChildren(card);
   body.scrollTop = 0;
+  card.querySelectorAll('.feature-copy, .feature-media').forEach((pane, index) => {
+    pane.scrollTop = 0;
+    pane.tabIndex = 0;
+    pane.setAttribute('role', 'region');
+    if (index === 0) pane.setAttribute('aria-label', 'Project introduction');
+  });
   [...galleryDock.children].forEach((app, i) => {
     if (i === active) app.setAttribute('aria-current', 'true');
     else app.removeAttribute('aria-current');
   });
   if (!gallery.open) gallery.showModal();
+  if (!reducedMotion.matches) {
+    card.animate([
+      {opacity: .6, transform: 'translateY(8px) scale(.99)'},
+      {opacity: 1, transform: 'translateY(-2px) scale(1)', offset: .75},
+      {opacity: 1, transform: 'none'}
+    ], {duration: 250, easing: 'ease-out'});
+  }
 
 }
 
@@ -54,6 +72,21 @@ gallery.addEventListener('keydown', event => {
   event.preventDefault();
   showProject(active + step);
 });
+body.addEventListener('click', event => {
+  const link = event.target.closest('.feature-media figure a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const thumbnail = link.querySelector('img');
+  previewTrigger = link;
+  previewImage.alt = thumbnail.alt;
+  previewCaption.textContent = link.closest('figure').querySelector('figcaption').textContent.split(' · ')[0];
+  previewImage.src = link.href;
+  imagePreview.showModal();
+});
+imagePreview.addEventListener('click', event => {
+  if (event.target === imagePreview) imagePreview.close();
+});
+imagePreview.addEventListener('close', () => previewTrigger?.focus());
 body.addEventListener('touchstart', event => {
   const touch = event.changedTouches[0];
   touchStart = [touch.clientX, touch.clientY];

@@ -202,3 +202,31 @@ dialog h2{font-size:2rem}
 .home-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:740px){.skill-groups,.home-work,.home-background-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.home-page .top nav{gap:9px}.home-page .top .contact-link{padding-inline:7px}}
+
+/* Project detail panes and full-size screenshot preview */
+#project-gallery[open]{height:min(90dvh,850px)}
+.gallery-body{flex:1;display:flex;flex-direction:column}
+.gallery-body .featured{flex:1;min-height:0;grid-template-columns:minmax(0, .8fr) minmax(0, 1.4fr)}
+.gallery-body .feature-copy,.gallery-body .feature-media{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.gallery-body .feature-media{align-content:start;grid-template-columns:minmax(0,1fr);padding:clamp(12px,2vw,24px)}
+.gallery-body #wanderlist .feature-media{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery-body .feature-media img{aspect-ratio:auto}
+.gallery-body .feature-media a{cursor:zoom-in}
+.gallery-body .feature-media a:hover{box-shadow:inset 0 0 0 2px #477c87,0 3px 14px #15384924}
+.gallery-body :is(.feature-copy,.feature-media):focus-visible{outline-offset:-4px}
+#project-image-preview{width:min(1500px,calc(100% - 20px));max-height:96dvh;padding:0;border:1px solid #e2f6ff94;border-radius:16px;background:#111e25;color:#f1fbff;overflow:hidden}
+#project-image-preview[open]{display:flex;flex-direction:column}
+#project-image-preview::backdrop{background:#081018d9}
+.image-preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px}
+.image-preview-toolbar p{margin:0;font-weight:650}
+.image-preview-toolbar button{flex:none}
+.image-preview-content{display:grid;place-items:center;padding:4px 10px 12px;min-height:0}
+.image-preview-content img{display:block;max-width:100%;max-height:calc(96dvh - 68px);width:auto;height:auto;object-fit:contain}
+@media(max-width:700px){
+.gallery-body .featured{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.75fr) minmax(0,1.25fr)}
+.gallery-body .feature-copy{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+#project-image-preview[open] .image-preview-content{animation:image-reveal .22s ease-out}
+@keyframes image-reveal{from{opacity:.65;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+}
