@@ -7,8 +7,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
-<header class="shell top"><a href="./" class="brand" aria-label="Ziyao Dai home">ZD<span>.</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="projects.html">Projects</a><a class="contact-link" href="#contact">Contact</a></nav></header>
-<main id="top" class="ocean-hero">
+<header class="shell top"><a href="./" class="brand" aria-label="Ziyao Dai home">ZD<span>.</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="#skills">Skills</a><a href="projects.html">Projects</a><a class="contact-link" href="#contact">Contact</a></nav></header>
+<main id="top">
+<section class="ocean-hero" aria-labelledby="name">
 <div class="ocean" aria-hidden="true">
 <div class="water water-far"></div><div class="water water-mid"></div><div class="water water-near"></div>
 </div>
@@ -21,6 +22,36 @@
 <a class="button primary" href="projects.html">Explore my projects</a>
 </div>
 <figure class="hero-portrait"><img src="assets/ziyao-portrait.png" alt="Ziyao Dai outdoors" width="322" height="344"></figure>
+</section>
+</section>
+<section id="skills" class="home-skills" aria-labelledby="skills-title">
+<div class="shell home-section">
+<h2 id="skills-title">Technical skills</h2>
+<div class="skill-groups">
+<section><h3>Programming</h3><ul><li>Python</li><li>Java</li><li>SQL</li><li>C++</li><li>C</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li></ul></section>
+<section><h3>Data &amp; machine learning</h3><ul><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>D3.js</li></ul></section>
+<section><h3>App development &amp; tools</h3><ul><li>React</li><li>React Native</li><li>Expo</li><li>FastAPI</li><li>Supabase</li><li>Git</li></ul></section>
+</div>
+</div>
+</section>
+<section class="shell home-section" aria-labelledby="work-title">
+<h2 id="work-title">Selected projects</h2>
+<div class="home-work">
+<a href="projects.html#wanderlist"><img src="assets/wanderlist-icon.png" alt="" width="52" height="52" loading="lazy"><h3>Wanderlist</h3><p>AI travel itineraries, shared expenses, and group settlement.</p></a>
+<a href="projects.html#malaria-atlas"><img src="assets/malaria-atlas-icon.png" alt="" width="52" height="52" loading="lazy"><h3>Malaria Atlas</h3><p>Interactive maps, country trends, and a prevention budget planner.</p></a>
+<a href="projects.html#deadline-planner"><img src="assets/deadline-planner-icon.png" alt="" width="52" height="52" loading="lazy"><h3>Deadline Planner</h3><p>Study schedules that fit around existing calendar events.</p></a>
+</div>
+<a class="button" href="projects.html">View all projects</a>
+</section>
+<section class="home-background" aria-labelledby="background-title">
+<div class="shell home-section">
+<h2 id="background-title">Education &amp; research</h2>
+<div class="home-background-grid">
+<div><h3>New York University</h3><p>B.A. in Computer &amp; Data Science (joint major), with a minor in Mathematics. Expected May 2027.</p></div>
+<div><h3>Case Western Reserve University</h3><p>Studied mathematics and computer science. As an undergraduate researcher, I reviewed papers and debugged research code for parameter-efficient LLM fine-tuning, including LoRA and DoRA.</p></div>
+</div>
+<a class="button" href="projects.html#experience">View my experience</a>
+</div>
 </section>
 </main>
 <footer id="contact">

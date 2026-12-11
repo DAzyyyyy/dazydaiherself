@@ -182,3 +182,23 @@ dialog h2{font-size:2rem}
 .desktop-menu-left,.desktop-status{gap:7px}
 .desktop-battery{display:none}
 }
+
+/* Home sections */
+.home-section{padding-block:clamp(42px,7vw,86px)}
+.home-section h2{margin-bottom:clamp(20px,3vw,32px)}
+.home-skills{background:#edf6f4}
+.skill-groups,.home-work,.home-background-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill-groups section,.home-work a,.home-background-grid>div{min-width:0;padding:clamp(16px,2.5vw,28px);border:1px solid var(--line);border-radius:16px;background:#fbfdfb}
+.home-section h3{font-size:clamp(1.15rem,2vw,1.5rem)}
+.skill-groups ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:15px 0 0}
+.skill-groups li{border-radius:6px;background:#e1efec;padding:4px 8px;font-size:.9rem}
+.home-work a{display:block;text-decoration:none;color:var(--ink)}
+.home-work a:hover{border-color:var(--accent)}
+.home-work h3{margin-top:10px}
+.home-work p,.home-background-grid p{margin-bottom:0;color:var(--muted)}
+.home-work img{display:block;border-radius:12px;object-fit:cover}
+.home-section>.button{margin-top:20px}
+.home-background{background:#d6ebec}
+.home-background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:740px){.skill-groups,.home-work,.home-background-grid{grid-template-columns:1fr}}
+@media(max-width:380px){.home-page .top nav{gap:9px}.home-page .top .contact-link{padding-inline:7px}}
